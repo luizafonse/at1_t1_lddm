@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: at1_t1_lddm_postgres
+    environment:
+      POSTGRES_USER: ${DATABASE_USER:-retro_user}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-retro_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-retro_games_db}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - retro_games_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  retro_games_pg_data:

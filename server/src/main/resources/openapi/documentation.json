@@ -1,0 +1,297 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "RetroGames API — Consoles e Jogos Retro",
+    "description": "API de exemplo (Ktor + Kotlin Multiplatform) com tema Retro Games.\nModelos compartilhados para Console e Game.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Local (ajuste a porta se usar PORT no .env)"
+    }
+  ],
+  "tags": [
+    { "name": "Consoles" },
+    { "name": "Games" },
+    { "name": "Meta" }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "tags": ["Meta"],
+        "summary": "Mensagem de boas-vindas",
+        "responses": {
+          "200": {
+            "description": "Texto simples",
+            "content": {
+              "text/plain": {
+                "schema": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": ["Meta"],
+        "summary": "Health check",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HealthResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/consoles": {
+      "get": {
+        "tags": ["Consoles"],
+        "summary": "Lista todos os consoles",
+        "responses": {
+          "200": {
+            "description": "Lista de consoles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Console" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Consoles"],
+        "summary": "Cria um console",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/NewConsole" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Criado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Console" }
+              }
+            }
+          },
+          "400": { "description": "Erro de validação" }
+        }
+      }
+    },
+    "/api/consoles/{id}": {
+      "put": {
+        "tags": ["Consoles"],
+        "summary": "Atualiza um console",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/NewConsole" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Atualizado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Console" }
+              }
+            }
+          },
+          "400": { "description": "ID inválido" },
+          "404": { "description": "Não encontrado" }
+        }
+      },
+      "delete": {
+        "tags": ["Consoles"],
+        "summary": "Remove um console",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Removido" },
+          "400": { "description": "ID inválido" },
+          "404": { "description": "Não encontrado" }
+        }
+      }
+    },
+    "/api/games": {
+      "get": {
+        "tags": ["Games"],
+        "summary": "Lista todos os jogos",
+        "responses": {
+          "200": {
+            "description": "Lista de jogos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Game" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Games"],
+        "summary": "Cria um jogo",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/NewGame" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Criado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Game" }
+              }
+            }
+          },
+          "400": { "description": "Erro de validação" }
+        }
+      }
+    },
+    "/api/games/{id}": {
+      "put": {
+        "tags": ["Games"],
+        "summary": "Atualiza um jogo",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/NewGame" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Atualizado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Game" }
+              }
+            }
+          },
+          "400": { "description": "ID inválido" },
+          "404": { "description": "Não encontrado" }
+        }
+      },
+      "delete": {
+        "tags": ["Games"],
+        "summary": "Remove um jogo",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Removido" },
+          "400": { "description": "ID inválido" },
+          "404": { "description": "Não encontrado" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthResponse": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "example": "ok" }
+        }
+      },
+      "Console": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "format": "int64" },
+          "name": { "type": "string" },
+          "manufacturer": { "type": "string" },
+          "releaseYear": { "type": "integer", "format": "int32" },
+          "description": { "type": "string", "nullable": true }
+        }
+      },
+      "NewConsole": {
+        "type": "object",
+        "required": ["name", "manufacturer", "releaseYear"],
+        "properties": {
+          "name": { "type": "string" },
+          "manufacturer": { "type": "string" },
+          "releaseYear": { "type": "integer", "format": "int32" },
+          "description": { "type": "string", "nullable": true }
+        }
+      },
+      "Game": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "format": "int64" },
+          "consoleId": { "type": "integer", "format": "int64" },
+          "title": { "type": "string" },
+          "genre": { "type": "string" },
+          "releaseYear": { "type": "integer", "format": "int32" },
+          "description": { "type": "string", "nullable": true }
+        }
+      },
+      "NewGame": {
+        "type": "object",
+        "required": ["consoleId", "title", "genre", "releaseYear"],
+        "properties": {
+          "consoleId": { "type": "integer", "format": "int64" },
+          "title": { "type": "string" },
+          "genre": { "type": "string" },
+          "releaseYear": { "type": "integer", "format": "int32" },
+          "description": { "type": "string", "nullable": true }
+        }
+      },
+      "ErrorDto": {
+        "type": "object",
+        "properties": {
+          "error": { "type": "string" }
+        }
+      }
+    }
+  }
+}
